@@ -9,6 +9,24 @@ const ratio=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1
 const piText=v=>{let n=Math.round(v/Math.PI*12),d=12;if(!n)return'0';const g=gcd(n,d);n/=g;d/=g;return(n<0?'−':'')+(Math.abs(n)===1?'':Math.abs(n))+'π'+(d===1?'':'/'+d)};
 const colour=(el,name)=>{const s=document.createElement('span');s.style.color=`var(${name})`;el.parentNode.append(s);const c=getComputedStyle(s).color;s.remove();return c};
 
+/* Reads a typed function such as 2x^2 - 3 or sin(x)/x. Never runs typed text as code. */
+function readFunction(src){
+  const t=src.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').match(/\d*\.?\d+|sqrt|sin|cos|tan|abs|ln|log|exp|pi|[xe]|[-+*/^()|]|./g)||[];
+  let i=0,trig=false;const fn={sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,log:Math.log10,exp:Math.exp};
+  const isNum=s=>/^\d*\.?\d+$/.test(s||''),starts=s=>isNum(s)||/^(sqrt|sin|cos|tan|abs|ln|log|exp|pi|x|e|\()$/.test(s||'');
+  const need=c=>{if(t[i++]!==c)throw Error(`I expected “${c}”`)};
+  const sum=()=>{let a=prod();while(t[i]==='+'||t[i]==='-'){const o=t[i++],l=a,r=prod();a=o==='+'?(x,u)=>l(x,u)+r(x,u):(x,u)=>l(x,u)-r(x,u)}return a};
+  const prod=()=>{let a=neg();for(;;){const l=a;if(t[i]==='*'){i++;const r=neg();a=(x,u)=>l(x,u)*r(x,u)}else if(t[i]==='/'){i++;const r=neg();a=(x,u)=>l(x,u)/r(x,u)}else if(starts(t[i])){const r=pow();a=(x,u)=>l(x,u)*r(x,u)}else return a}};
+  const neg=()=>{if(t[i]==='-'){i++;const a=neg();return(x,u)=>-a(x,u)}if(t[i]==='+'){i++;return neg()}return pow()};
+  const pow=()=>{const a=atom();if(t[i]==='^'){i++;const b=neg();return(x,u)=>a(x,u)**b(x,u)}return a};
+  const atom=()=>{const s=t[i++];if(s===undefined)throw Error('The function is not finished');
+    if(isNum(s)){const v=+s;return()=>v}if(s==='x')return x=>x;if(s==='pi')return()=>Math.PI;if(s==='e')return()=>Math.E;
+    if(s==='('){const a=sum();need(')');return a}if(s==='|'){const a=sum();need('|');return(x,u)=>Math.abs(a(x,u))}
+    if(/^(sin|cos|tan)$/.test(s)||fn[s]){let a;if(t[i]==='('){i++;a=sum();need(')')}else{a=pow();while(isNum(t[i])||/^(x|pi|e)$/.test(t[i]||'')){const l=a,r=pow();a=(x,u)=>l(x,u)*r(x,u)}}
+      if(fn[s])return(x,u)=>fn[s](a(x,u));trig=true;return(x,u)=>Math[s](a(x,u)*u)}
+    throw Error(`I don't understand “${s}”`)};
+  const f=sum();if(i<t.length)throw Error(`I don't understand “${t[i]}”`);return{f,trig}}
+
 /* A squared-paper plane: axes, grid, zoom, pan, and things to drag. */
 class Plane{
   constructor(cv,opt){this.cv=cv;this.g=cv.getContext('2d');this.draw=()=>{};this.grab=()=>null;this.ptrs=new Map;this.home(opt);

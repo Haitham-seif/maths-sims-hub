@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Maths Sims Hub</title>
+<meta name="claude:search" content="Maths Sims Hub is a website that collects interactive maths simulators in one searchable place. Visitors search or filter by topic, then open a simulator: move and stretch graphs of functions, or translate, reflect, rotate and enlarge shapes on a grid. Squared-paper look in ink blue, yellow and red. Similar to a graphing calculator or geometry applet collection.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free maths simulators for teachers and students, all in one place.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="top"><a href="#home" class="brand">Maths Sims Hub</a><a href="#home" id="back" hidden>All simulators</a></header>
+<main id="home-view">
+  <section class="hero"><div class="in">
+    <div><h1>Maths simulators, all in one place</h1>
+    <p>Search, open and use it on the board or on your phone. Free for every teacher and student.</p>
+    <label for="q">What do you want to show?</label>
+    <input id="q" type="search" placeholder="Try: graph, rotation, sin" autocomplete="off"></div>
+    <svg id="art" viewBox="0 0 520 420" role="img" aria-label="A triangle rotating about a point beside a parabola being moved"></svg>
+  </div></section>
+  <section class="list"><div class="in">
+    <div id="topics" class="seg" role="group" aria-label="Filter by topic"></div>
+    <div id="cards"></div><p id="none" hidden></p>
+  </div></section>
+</main>
+<main id="sim-view" hidden></main>
+<footer><div class="in"><p>Free to use, with no accounts. Nothing you do here is saved.</p></div></footer>
+<script src="js/core.js"></script>
+<!-- Each simulator is one file. To add a simulator, add its file here. -->
+<script src="js/sims/moving-graphs.js"></script>
+<script src="js/sims/transforming-shapes.js"></script>
+<script src="js/home.js"></script>
+</body></html>

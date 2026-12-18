@@ -70,3 +70,8 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .keypad button{min-height:44px;padding:0 2px;font:500 18px var(--math);border-color:transparent}
 .keypad .kp-do{font-family:Lexend,system-ui,sans-serif;font-size:16px;background:var(--line)}
 .keypad .frac{font-size:14px}
+/* graphing calculator */
+.fxs{display:grid;gap:10px}
+.fx{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 8px;align-items:center;padding:8px;border-radius:12px;background:var(--tint)}
+.fx>.wrap{grid-column:1/-1}.fx .dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--c);background:var(--c);padding:0}.fx .dot[aria-pressed=false]{background:transparent}
+.fx .name{font:500 18px var(--math)}.fx .del{font-size:22px;padding:0}

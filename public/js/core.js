@@ -10,10 +10,10 @@ const piText=v=>{let n=Math.round(v/Math.PI*12),d=12;if(!n)return'0';const g=gcd
 const colour=(el,name)=>{const s=document.createElement('span');s.style.color=`var(${name})`;el.parentNode.append(s);const c=getComputedStyle(s).color;s.remove();return c};
 
 /* Reads a typed function such as 2x^2 - 3 or sin(x)/x. Never runs typed text as code. */
-function readFunction(src){
+function readFunction(src,vars){const used=new Set,isVar=s=>vars&&/^[a-df-wz]$/.test(s||'')&&s!=='x';
   const t=src.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').match(/\d*\.?\d+|sqrt|root|sin|cos|tan|abs|ln|log|exp|pi|[xe]|[-+*/^()|]|./g)||[];
   let i=0,trig=false;const fn={sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,log:Math.log10,exp:Math.exp};
-  const isNum=s=>/^\d*\.?\d+$/.test(s||''),starts=s=>isNum(s)||/^(root|sqrt|sin|cos|tan|abs|ln|log|exp|pi|x|e|\()$/.test(s||'');
+  const isNum=s=>/^\d*\.?\d+$/.test(s||''),starts=s=>isNum(s)||isVar(s)||/^(root|sqrt|sin|cos|tan|abs|ln|log|exp|pi|x|e|\()$/.test(s||'');
   const need=c=>{if(t[i++]!==c)throw Error(`I expected “${c}”`)};
   const sum=()=>{let a=prod();while(t[i]==='+'||t[i]==='-'){const o=t[i++],l=a,r=prod();a=o==='+'?(x,u)=>l(x,u)+r(x,u):(x,u)=>l(x,u)-r(x,u)}return a};
   const prod=()=>{let a=neg();for(;;){const l=a;if(t[i]==='*'){i++;const r=neg();a=(x,u)=>l(x,u)*r(x,u)}else if(t[i]==='/'){i++;const r=neg();a=(x,u)=>l(x,u)/r(x,u)}else if(starts(t[i])){const r=pow();a=(x,u)=>l(x,u)*r(x,u)}else return a}};
@@ -25,8 +25,9 @@ function readFunction(src){
     if(s==='root'){need('(');const n=sum();need(')');need('(');const a=sum();need(')');return(x,u)=>{const v=a(x,u),k=n(x,u);return v<0&&Math.round(k)%2?-((-v)**(1/k)):v**(1/k)}}if(s==='|'){const a=sum();need('|');return(x,u)=>Math.abs(a(x,u))}
     if(/^(sin|cos|tan)$/.test(s)||fn[s]){let a,pw=null;if(t[i]==='^'){i++;pw=atom()}if(t[i]==='('){i++;a=sum();need(')')}else{a=pow();while(isNum(t[i])||/^(x|pi|e)$/.test(t[i]||'')){const l=a,r=pow();a=(x,u)=>l(x,u)*r(x,u)}}
       const g=fn[s]?(x,u)=>fn[s](a(x,u)):(trig=true,(x,u)=>Math[s](a(x,u)*u));return pw?(x,u)=>g(x,u)**pw(x,u):g}
+    if(isVar(s)){used.add(s);return()=>vars[s]??1}
     throw Error(`I don't understand “${s}”`)};
-  const f=sum();if(i<t.length)throw Error(`I don't understand “${t[i]}”`);return{f,trig}}
+  const f=sum();if(i<t.length)throw Error(`I don't understand “${t[i]}”`);return{f,trig,used}}
 
 /* A Desmos-style maths box, in place of a plain text box.
    The plain box stays as a fallback and keeps the typed function as text. */
@@ -68,7 +69,7 @@ class Plane{
     const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left-cv.clientLeft,e.clientY-r.top-cv.clientTop]};
     cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const p=at(e);this.ptrs.set(e.pointerId,p);this.drag=this.ptrs.size===1?this.grab(...p,e.pointerType==='mouse'?16:26):null};
     cv.onpointermove=e=>{const p=at(e),o=this.ptrs.get(e.pointerId);
-      if(!o){cv.style.cursor=this.grab(...p,16)?'pointer':'grab';return}
+      if(!o){cv.style.cursor=this.grab(...p,16,true)?'pointer':'grab';return}
       if(this.ptrs.size===2){const q=[...this.ptrs].find(([id])=>id!==e.pointerId)[1],d=a=>Math.hypot(a[0]-q[0],a[1]-q[1]);this.zoom(d(p)/(d(o)||1),(p[0]+q[0])/2,(p[1]+q[1])/2)}
       else if(this.drag)this.drag(this.ux(p[0]),this.uy(p[1]));
       else{this.cx-=(p[0]-o[0])/this.sx;this.cy+=(p[1]-o[1])/this.sy;this.moved=true;this.paint()}

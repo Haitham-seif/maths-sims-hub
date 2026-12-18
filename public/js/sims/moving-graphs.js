@@ -56,7 +56,7 @@ SIMS.push({id:'moving-graphs',title:'Moving graphs',topic:'Algebra and graphs',
     const st=isTrig()?hs().step:.25;return X=>{const v=Math.round(X/st)*st;if(Number.isFinite(f(v))){S.p=v;render()}}};
   const mode=wireFrame(sim,plane,()=>plane.paint());
   $('#fn',sim).onchange=e=>{S.fn=e.target.value;err='';kind()};
-  $('#own',sim).value=S.own;$('#own',sim).oninput=e=>{try{const was=isTrig();own=readFunction(e.target.value);err='';if(was!==isTrig())kind();else render()}catch(x){err=e.target.value.trim()?x.message+'. Example: 2x^2 - 3':'Type a function of x.';render()}};
+  $('#own',sim).value=S.own;mathBox($('#own',sim),'x^2-2x');$('#own',sim).oninput=e=>{try{const was=isTrig();own=readFunction(e.target.value);err='';if(was!==isTrig())kind();else render()}catch(x){err=e.target.value.trim()?x.message+'. Example: 2x^2 - 3':'Type a function of x.';render()}};
   $$('#unit button',sim).forEach(b=>b.onclick=()=>{S.deg=!!b.dataset.u;kind()});
   $('#rx',sim).onclick=()=>{S.a=-S.a;S.k=S.k?-S.k:0;render()};$('#ry',sim).onclick=()=>{S.b=-S.b;S.h=S.h?-S.h:0;render()};$('#zero',sim).onclick=()=>{reset();render()};
   $('#rnd',sim).onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)],{step}=hs(),t=isTrig();reset();

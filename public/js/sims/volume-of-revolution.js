@@ -39,7 +39,7 @@ SIMS.push({id:'volume-of-revolution',title:'Volume of revolution',topic:'Calculu
   /* ---------- the text ---------- */
   function text(ok){const v=S.ax==='x'?'x':'y',w=S.ax==='x'?'y':'x',L=`<span class="lim"><span>${showLimit(S.a)}</span><span>${showLimit(S.b)}</span></span>`;
     if(!ok){$('#vol',sim).innerHTML='';return}
-    const vol=simpson(t=>ok.f(t)**2,ok.a,ok.b)*R,pf=piForm(vol),inner=S.pick==='own'?`(${S.own.trim().replace(/\^2/g,'²').replace(/\*/g,'')})²`:cur()[2];
+    const vol=simpson(t=>ok.f(t)**2,ok.a,ok.b)*R,pf=piForm(vol),inner=S.pick==='own'?`(${prettyFn(S.own)})²`:cur()[2];
     let d='';if(S.discs){const n=S.discs,h=(ok.b-ok.a)/n;let s=0;for(let i=0;i<n;i++)s+=R*ok.f(ok.a+(i+.5)*h)**2*h;d=`<p style="margin-top:10px"><b>${n} discs</b>, each <span class="m">δ${v} = ${num(h,3)}</span> thick.<br>Each disc: <span class="m">π${w}² δ${v}</span>. Total of the discs ≈ <b>${num(s,3)}</b>.<br>The more discs, the closer to the exact volume.</p>`}
     $('#vol',sim).innerHTML=`<h2>Volume of the solid</h2><div class="sub"><i>V</i> = π<span class="intg">∫</span>${L}<i>${w}</i>² d<i>${v}</i></div>
      <div class="sub">&nbsp;&nbsp;&nbsp;= π<span class="intg">∫</span>${L}<span class="m">${inner.replace(/([xy])/g,'<i>$1</i>')}</span> d<i>${v}</i></div>
@@ -89,9 +89,9 @@ SIMS.push({id:'volume-of-revolution',title:'Volume of revolution',topic:'Calculu
   function stop(){cancelAnimationFrame(play);play=0}
   $('#play',sim).onclick=()=>{stop();S.discs=0;const t0=performance.now();S.deg=0;const go=t=>{if(!alive)return;const k=Math.min(1,(t-t0)/4500);S.deg=Math.round(360*k);render();if(k<1)play=requestAnimationFrame(go)};play=requestAnimationFrame(go)};
   $('#full0',sim).onclick=()=>{stop();S.deg=360;render()};
-  $$('#ax button',sim).forEach(b=>b.onclick=()=>{stop();S.ax=b.dataset.a;S.pick=0;[S.a,S.b]=CURVES[S.ax][0][3];S.own=S.ax==='x'?'x^2/2':'y^2/2';render()});
+  $$('#ax button',sim).forEach(b=>b.onclick=()=>{stop();S.ax=b.dataset.a;S.pick=0;[S.a,S.b]=CURVES[S.ax][0][3];S.own=S.ax==='x'?'x^2/2':'y^2/2';$('#own',sim)._set(`\\frac{${S.ax}^2}{2}`,S.own);render()});
   $('#cv',sim).onchange=e=>{stop();S.pick=e.target.value==='own'?'own':+e.target.value;if(S.pick!=='own')[S.a,S.b]=cur()[3];render()};
-  $('#own',sim).value=S.own;$('#own',sim).oninput=e=>{S.own=e.target.value;render()};
+  $('#own',sim).value=S.own;mathBox($('#own',sim),'\\frac{x^2}{2}');$('#own',sim).oninput=e=>{S.own=e.target.value;render()};
   for(const k of'ab')$('#l'+k,sim).oninput=e=>{S[k]=e.target.value;render()};
   $$('.step button',sim).forEach(b=>b.onclick=()=>{let v;try{v=readLimit(S[b.dataset.l])}catch(e){v=0}S[b.dataset.l]=String(+(Math.round((v+b.dataset.d*.5)*2)/2).toFixed(2));render()});
   $$('#dk button',sim).forEach(b=>b.onclick=()=>{stop();S.discs=+b.dataset.n;if(S.discs)S.deg=360;render()});

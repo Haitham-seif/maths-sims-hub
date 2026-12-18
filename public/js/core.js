@@ -11,9 +11,9 @@ const colour=(el,name)=>{const s=document.createElement('span');s.style.color=`v
 
 /* Reads a typed function such as 2x^2 - 3 or sin(x)/x. Never runs typed text as code. */
 function readFunction(src){
-  const t=src.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').match(/\d*\.?\d+|sqrt|sin|cos|tan|abs|ln|log|exp|pi|[xe]|[-+*/^()|]|./g)||[];
+  const t=src.toLowerCase().replace(/\s+/g,'').replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt').match(/\d*\.?\d+|sqrt|root|sin|cos|tan|abs|ln|log|exp|pi|[xe]|[-+*/^()|]|./g)||[];
   let i=0,trig=false;const fn={sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,log:Math.log10,exp:Math.exp};
-  const isNum=s=>/^\d*\.?\d+$/.test(s||''),starts=s=>isNum(s)||/^(sqrt|sin|cos|tan|abs|ln|log|exp|pi|x|e|\()$/.test(s||'');
+  const isNum=s=>/^\d*\.?\d+$/.test(s||''),starts=s=>isNum(s)||/^(root|sqrt|sin|cos|tan|abs|ln|log|exp|pi|x|e|\()$/.test(s||'');
   const need=c=>{if(t[i++]!==c)throw Error(`I expected “${c}”`)};
   const sum=()=>{let a=prod();while(t[i]==='+'||t[i]==='-'){const o=t[i++],l=a,r=prod();a=o==='+'?(x,u)=>l(x,u)+r(x,u):(x,u)=>l(x,u)-r(x,u)}return a};
   const prod=()=>{let a=neg();for(;;){const l=a;if(t[i]==='*'){i++;const r=neg();a=(x,u)=>l(x,u)*r(x,u)}else if(t[i]==='/'){i++;const r=neg();a=(x,u)=>l(x,u)/r(x,u)}else if(starts(t[i])){const r=pow();a=(x,u)=>l(x,u)*r(x,u)}else return a}};
@@ -21,12 +21,44 @@ function readFunction(src){
   const pow=()=>{const a=atom();if(t[i]==='^'){i++;const b=neg();return(x,u)=>a(x,u)**b(x,u)}return a};
   const atom=()=>{const s=t[i++];if(s===undefined)throw Error('The function is not finished');
     if(isNum(s)){const v=+s;return()=>v}if(s==='x')return x=>x;if(s==='pi')return()=>Math.PI;if(s==='e')return()=>Math.E;
-    if(s==='('){const a=sum();need(')');return a}if(s==='|'){const a=sum();need('|');return(x,u)=>Math.abs(a(x,u))}
-    if(/^(sin|cos|tan)$/.test(s)||fn[s]){let a;if(t[i]==='('){i++;a=sum();need(')')}else{a=pow();while(isNum(t[i])||/^(x|pi|e)$/.test(t[i]||'')){const l=a,r=pow();a=(x,u)=>l(x,u)*r(x,u)}}
-      if(fn[s])return(x,u)=>fn[s](a(x,u));trig=true;return(x,u)=>Math[s](a(x,u)*u)}
+    if(s==='('){const a=sum();need(')');return a}
+    if(s==='root'){need('(');const n=sum();need(')');need('(');const a=sum();need(')');return(x,u)=>{const v=a(x,u),k=n(x,u);return v<0&&Math.round(k)%2?-((-v)**(1/k)):v**(1/k)}}if(s==='|'){const a=sum();need('|');return(x,u)=>Math.abs(a(x,u))}
+    if(/^(sin|cos|tan)$/.test(s)||fn[s]){let a,pw=null;if(t[i]==='^'){i++;pw=atom()}if(t[i]==='('){i++;a=sum();need(')')}else{a=pow();while(isNum(t[i])||/^(x|pi|e)$/.test(t[i]||'')){const l=a,r=pow();a=(x,u)=>l(x,u)*r(x,u)}}
+      const g=fn[s]?(x,u)=>fn[s](a(x,u)):(trig=true,(x,u)=>Math[s](a(x,u)*u));return pw?(x,u)=>g(x,u)**pw(x,u):g}
     throw Error(`I don't understand “${s}”`)};
   const f=sum();if(i<t.length)throw Error(`I don't understand “${t[i]}”`);return{f,trig}}
 
+/* A Desmos-style maths box, in place of a plain text box.
+   The plain box stays as a fallback and keeps the typed function as text. */
+let mlLoad=null;
+const mathlive=()=>window.MathfieldElement?Promise.resolve():mlLoad||(mlLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js';s.onload=ok;s.onerror=()=>{mlLoad=null;no()};document.head.append(s)}));
+/* The site's own maths keyboard. It opens under the box when you click in it. */
+const KEYS=[['x','x','<i>x</i>'],['y','y','<i>y</i>'],['\\pi','π','π'],['e','e','<i>e</i>'],['(','(','('],[')',')',')'],
+ ['7'],['8'],['9'],['\\div','÷','÷'],['#@^{2}','squared','<i>x</i>²'],['#@^{#?}','power','<i>x</i><sup>n</sup>'],
+ ['4'],['5'],['6'],['\\times','×','×'],['\\frac{#@}{#?}','fraction','<span class="frac"><span>a</span><span>b</span></span>'],['\\sqrt{#0}','square root','√'],
+ ['1'],['2'],['3'],['-','minus','−'],['\\left|#0\\right|','modulus','|<i>x</i>|'],['e^{#0}','e to the power','<i>e</i><sup>x</sup>'],
+ ['0'],['.','point','.'],['+','plus','+'],['\\sin\\left(#0\\right)','sin','sin'],['\\cos\\left(#0\\right)','cos','cos'],['\\tan\\left(#0\\right)','tan','tan'],
+ ['\\ln\\left(#0\\right)','ln','ln'],['\\sqrt[#?]{#0}','nth root','<sup>n</sup>√'],['@left','left','←'],['@right','right','→'],['@back','delete','⌫'],['@done','close the keyboard','Done']];
+function mathBox(input,latex){let mf=null;input._set=(lx,txt)=>{input.value=txt;if(mf)mf.value=lx};
+  mathlive().then(()=>{if(!input.isConnected)return;MathfieldElement.soundsDirectory=null;MathfieldElement.fontsDirectory='https://cdn.jsdelivr.net/npm/mathlive@0.111.4/fonts';
+    mf=new MathfieldElement();mf.value=latex;mf.mathVirtualKeyboardPolicy='manual';
+    mf.setAttribute('aria-label',$(`label[for=${input.id}]`)?.textContent||'Function');input.hidden=true;
+    const pad=document.createElement('div');pad.className='keypad';pad.hidden=true;pad.setAttribute('role','group');pad.setAttribute('aria-label','Maths keyboard');
+    pad.innerHTML=KEYS.map(([k,n,l],i)=>`<button type="button" data-i="${i}" aria-label="${n||k}"${k[0]==='@'?' class="kp-do"':''}>${l||k}</button>`).join('');
+    input.after(mf,pad);
+    const send=()=>{input.value=mf.getValue('ascii-math');input.dispatchEvent(new Event('input'))};
+    mf.addEventListener('input',send);mf.addEventListener('focusin',()=>pad.hidden=false);
+    pad.addEventListener('pointerdown',e=>e.preventDefault());  // keep the cursor in the box
+    pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=KEYS[b.dataset.i][0];
+      if(k==='@done'){pad.hidden=true;mf.blur();return}
+      if(k==='@left')mf.executeCommand('moveToPreviousChar');else if(k==='@right')mf.executeCommand('moveToNextChar');
+      else if(k==='@back')mf.executeCommand('deleteBackward');else mf.executeCommand(['insert',k,{focus:true,format:'latex',mode:'math'}]);
+      mf.focus();send()});
+    document.addEventListener('pointerdown',e=>{if(!pad.hidden&&!pad.contains(e.target)&&e.target!==mf)pad.hidden=true});
+  }).catch(()=>{})}
+/* Writes a typed function neatly, e.g. (x^2)/(2) as x²/2 */
+const prettyFn=s=>{s=s.replace(/\s+/g,'');let o;do{o=s;s=s.replace(/\(([A-Za-z0-9.]+(\^[A-Za-z0-9.]+)?)\)/g,'$1')}while(s!==o);
+  return s.replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/sqrt/g,'√').replace(/pi/g,'π').replace(/\*/g,'×').replace(/-/g,'−')};
 /* A squared-paper plane: axes, grid, zoom, pan, and things to drag. */
 class Plane{
   constructor(cv,opt){this.cv=cv;this.g=cv.getContext('2d');this.draw=()=>{};this.grab=()=>null;this.ptrs=new Map;this.home(opt);

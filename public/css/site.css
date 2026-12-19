@@ -9,7 +9,7 @@ main{flex:1}.in{max-width:1240px;margin:auto}
 h1,h2,h3,p{margin:0}a{color:inherit}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
 .top{background:var(--hero);color:#fff;display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:16px}
-.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.brand{font-weight:600}#back{text-decoration:underline;text-underline-offset:4px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.brand{font-weight:600;flex-direction:column;align-items:flex-start!important;justify-content:center;line-height:1.15;padding-block:6px}.brand small{font-size:13px;font-weight:400;opacity:.85}#back{text-decoration:underline;text-underline-offset:4px}
 .hero{background:var(--hero);color:#fff;padding-block:8px 0;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}.hero .in>div{padding-block:20px 32px}
 .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;font-weight:600;text-wrap:balance}

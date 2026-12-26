@@ -62,7 +62,7 @@ table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;font
 .intg{font-size:1.4em;vertical-align:middle}
 .limits{display:grid;grid-template-columns:1fr 1fr;gap:10px}.limits label{font-size:15px}
 .step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}.step button{padding:0;font-size:20px}.step input{text-align:center}
-.board .tip{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--soft);pointer-events:none}
+.board .tip{position:absolute;left:12px;top:10px;font-size:13px;color:var(--soft);pointer-events:none}
 math-field{display:block;width:100%;min-height:48px;font-size:22px;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--panel);color:var(--ink);--caret-color:var(--blue);--selection-background-color:var(--tint)}
 math-field:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
 math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:none}
@@ -77,3 +77,8 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .fx .name{font:500 18px var(--math)}.fx .del{font-size:22px;padding:0}
 #back{white-space:nowrap}.brand{white-space:nowrap}
 @media(max-width:420px){.brand span{font-size:16px}.brand small{font-size:12px}.brand{gap:4px}.top{gap:10px}}
+/* 3D geometry inputs */
+.v3{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:4px;align-items:center}.v3 label,.v3 span{font-size:19px;white-space:nowrap}.v3 input,.peq input{padding:0 4px;text-align:center}
+.peq{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:3px;align-items:center;font:500 17px var(--math)}
+.det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 12px;border:solid currentColor;border-width:0 1.5px;padding:2px 8px;vertical-align:middle;font:500 17px var(--math);text-align:center}
+.lines p{margin-top:4px}

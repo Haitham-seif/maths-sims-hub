@@ -8,20 +8,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="css/site.css">
 </head><body>
-<header class="top"><a href="#home" class="brand"><span>Maths Sims Hub</span><small>by Haitham Ahmad</small></a><a href="#home" id="back" hidden>All simulators</a></header>
+<header class="top"><a href="#home" class="brand"><span>Maths Sims Hub</span><small>by Haitham Ahmad</small></a></header>
+<nav id="crumbs" class="crumbs" aria-label="You are here" hidden></nav>
 <main id="home-view">
   <section class="hero"><div class="in">
     <div><h1>Maths simulators, all in one place</h1>
     <p>Search, open and use it on the board or on your phone. Free for every teacher and student.</p>
     <label for="q">What do you want to show?</label>
-    <input id="q" type="search" placeholder="Try: graph, rotation, sin" autocomplete="off"></div>
+    <input id="q" type="search" placeholder="Try: graph, moment, plane, sin" autocomplete="off"></div>
     <svg id="art" viewBox="0 0 520 420" role="img" aria-label="A triangle rotating about a point beside a parabola being moved"></svg>
   </div></section>
   <section class="list"><div class="in">
-    <div id="topics" class="seg" role="group" aria-label="Filter by topic"></div>
-    <div id="cards"></div><p id="none" hidden></p>
+    <div id="browse"><h2 class="sec">Topics</h2><div id="tiles" class="tiles"></div>
+      <h2 class="sec">Newly added</h2><div id="newcards" class="cards"></div></div>
+    <div id="results" hidden><h2 class="sec" id="rcount"></h2><div id="rcards" class="cards"></div><p id="none" hidden></p></div>
   </div></section>
 </main>
+<main id="topic-view" hidden><div class="in"><h1 id="tname"></h1><p id="tabout"></p><div id="tcards"></div></div></main>
 <main id="sim-view" hidden></main>
 <footer><div class="in"><p>Maths Sims Hub, made by Haitham Ahmad. Free to use, with no accounts. Nothing you do here is saved.</p></div></footer>
 <script src="js/core.js"></script>
@@ -48,5 +51,6 @@
 <script src="js/sims/parallel-forces.js"></script>
 <script src="js/sims/rod-equilibrium.js"></script>
 <script src="js/sims/couples.js"></script>
+<script src="js/topics.js"></script>
 <script src="js/home.js"></script>
 </body></html>

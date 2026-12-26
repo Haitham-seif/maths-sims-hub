@@ -1,7 +1,7 @@
 /* Moment of a force (or several forces) about a point in a 2D coordinate system. */
 {
 SIMS.push({id:'moment-of-a-force',title:'Moment of a force',topic:'Mechanics',
- about:'The moment of a force about a point: r⃗ × F⃗, the moment arm, and whether it turns clockwise or anticlockwise.',
+ about:'The moment of a force about a point: r × F, the moment arm, and whether it turns clockwise or anticlockwise.',
  words:'moment of a force about a point turning effect torque moment arm perpendicular distance r cross F clockwise anticlockwise algebraic measure statics mechanics',
  picture:`<svg viewBox="0 0 340 190" aria-hidden="true"><path d="M60 150L220 60" stroke="#16a34a" stroke-width="4"/><path d="M220 60L260 150" stroke="var(--blue)" stroke-width="6"/><path d="M60 150L250 128" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/><circle cx="60" cy="150" r="9" fill="var(--ink)"/><path d="M98 110A50 50 0 0 0 30 110" fill="none" stroke="var(--red)" stroke-width="4"/></svg>`,
  open(root){

@@ -1,7 +1,7 @@
 /* Vector (cross) product and scalar triple product: perpendicular vector, parallelogram area, box volume. */
 {
 SIMS.push({id:'vector-product',title:'Vector product and triple product',topic:'3D geometry',
- about:'A⃗ × B⃗ as a perpendicular arrow, the area of the parallelogram, and the triple product as the volume of a box.',
+ about:'The cross product A × B as a perpendicular arrow, the area of the parallelogram, and the triple product as the volume of a box.',
  words:'vector product cross product scalar triple product right hand rule determinant area parallelogram triangle volume parallelepiped tetrahedron coplanar 3D space',
  picture:`<svg viewBox="0 0 340 190" aria-hidden="true"><path d="M80 150L210 150L270 110L140 110Z" fill="var(--yellow)" opacity=".8"/><path d="M80 150H210" stroke="var(--blue)" stroke-width="5"/><path d="M80 150L140 110" stroke="var(--red)" stroke-width="5"/><path d="M80 150V20" stroke="#16a34a" stroke-width="6"/><path d="M80 18l-10 20h20z" fill="#16a34a"/></svg>`,
  open(root){

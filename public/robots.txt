@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mathssimshub.web.app/sitemap.xml

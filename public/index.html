@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Maths Sims Hub</title>
-<meta name="claude:search" content="Maths Sims Hub is a website that collects interactive maths simulators in one searchable place. Visitors search or filter by topic, then open a simulator: move and stretch graphs of functions, or translate, reflect, rotate and enlarge shapes on a grid. Squared-paper look in ink blue, yellow and red. Similar to a graphing calculator or geometry applet collection.">
+<title>Maths Sims Hub: free interactive maths simulators</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="Haitham Ahmad">
-<meta name="description" content="Free maths simulators for teachers and students, all in one place.">
+<meta name="description" content="Free interactive maths simulators for teachers and students: graphing calculator, moving graphs, gradient, area and volume of revolution, vectors, 3D geometry, statics, dynamics and statistics.">
+<link rel="canonical" href="https://mathssimshub.web.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maths Sims Hub">
+<meta property="og:title" content="Maths Sims Hub: free maths simulators">
+<meta property="og:description" content="Free interactive maths simulators for teachers and students: graphing calculator, moving graphs, gradient, area and volume of revolution, vectors, 3D geometry, statics, dynamics and statistics.">
+<meta property="og:url" content="https://mathssimshub.web.app/">
+<meta property="og:image" content="https://mathssimshub.web.app/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maths Sims Hub: free interactive maths simulators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mathssimshub.web.app/img/share.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="css/site.css">
 </head><body>
@@ -27,6 +37,16 @@
 <main id="topic-view" hidden><div class="in"><h1 id="tname"></h1><p id="tabout"></p><div id="tcards"></div></div></main>
 <main id="sim-view" hidden></main>
 <footer><div class="in"><p>Maths Sims Hub, made by Haitham Ahmad. Free to use, with no accounts. Nothing you do here is saved.</p></div></footer>
+<script>
+/* Visitor counter (GoatCounter): no cookies, no personal data. Counts each page and simulator opened, on the live site only. */
+window.goatcounter={no_onload:true};
+(function(){if(!/mathssimshub\.(web|firebaseapp)\.app$/.test(location.hostname))return;
+ var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.dataset.goatcounter='https://haitham-seif.goatcounter.com/count';document.head.appendChild(s);
+ var last='';function count(n){n=n||0;var p='/'+(location.hash.slice(1)||'home');if(p===last)return;
+  if(!window.goatcounter.count){if(n<20)setTimeout(function(){count(n+1)},500);return}
+  last=p;window.goatcounter.count({path:p,title:p.slice(1)})}
+ addEventListener('load',function(){count()});addEventListener('hashchange',function(){count()})})();
+</script>
 <script src="js/core.js"></script>
 <!-- Each simulator is one file. To add a simulator, add its file here. -->
 <script src="js/sims/moving-graphs.js"></script>
@@ -58,4 +78,5 @@
 <script src="js/sims/work-energy.js"></script>
 <script src="js/topics.js"></script>
 <script src="js/home.js"></script>
+<noscript><p>Maths Sims Hub has these free simulators: 3D coordinates, Area under a curve, Couples, Gradient of a curve, Graphing calculator, Impulse and momentum, Lift motion, Moment of a force, Motion in a straight line, Moving graphs, Normal distribution, Parallel forces on a rod, Plane in space, Resultant of forces at a point, Rod in equilibrium, Scalar product of two vectors, Simple pulley, Straight line in space, Transforming shapes, Two planes in space, Vector product and triple product, Vectors, Vectors in space, Volume of revolution, Work, energy and power. Please turn on JavaScript to use them.</p></noscript>
 </body></html>

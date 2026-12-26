@@ -82,3 +82,7 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .peq{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:3px;align-items:center;font:500 17px var(--math)}
 .det{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 12px;border:solid currentColor;border-width:0 1.5px;padding:2px 8px;vertical-align:middle;font:500 17px var(--math);text-align:center}
 .lines p{margin-top:4px}
+/* mechanics inputs */
+.frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto auto;gap:6px;align-items:center}.frow input{padding:0 4px;text-align:center}.frow button{min-width:44px;padding:0;font-size:18px}
+.fbox{background:var(--tint);border-radius:10px;padding:8px;display:grid;gap:6px}.fbox>button{justify-self:end;margin-top:-34px;min-width:44px;padding:0}
+.frow2{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:4px;align-items:center}.frow2 input{padding:0 4px;text-align:center}.frow2 span{font-size:18px}
